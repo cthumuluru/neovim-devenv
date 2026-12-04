@@ -1,5 +1,5 @@
 local function setup()
-  vim.o.background = 'dark' -- 'light'
+  vim.o.background = 'dark'
 
   -- Use a protected call so we don't error out on first use
   local status_ok, vscode_colors = pcall(require, "vscode.colors")

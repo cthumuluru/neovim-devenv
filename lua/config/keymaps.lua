@@ -119,3 +119,6 @@ keymap('n', '<C-\\>', '<Cmd>:ToggleTerm size=40 direction=float<CR>', opts)
 
 -- Outline
 vim.keymap.set("n", "<leader>o", "<cmd>Outline<CR>", { desc = "Toggle Outline" })
+
+-- Claude Code
+vim.keymap.set('n', '<leader>cc', '<cmd>ClaudeCode<CR>', { desc = 'Toggle Claude Code' })

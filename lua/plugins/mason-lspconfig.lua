@@ -1,9 +1,6 @@
 -- Language servers
 local servers = {
   "lua_ls",
-  "jdtls",
-  "clangd",
-  "rust_analyzer",
   "gopls",
 }
 
