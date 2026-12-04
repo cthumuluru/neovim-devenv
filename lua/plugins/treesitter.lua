@@ -1,6 +1,7 @@
 local function setup()
   require("nvim-treesitter.configs").setup({
-    ensure_installed = { "lua", "c", "cpp", "java", "go", "bash", "python", "markdown", "markdown_inline" },
+    -- vim and regex are used by noice to highlight the cmdline popup.
+    ensure_installed = { "lua", "c", "cpp", "java", "go", "bash", "python", "markdown", "markdown_inline", "vim", "regex" },
     sync_install = false,
     highlight = {
       enable = true,

@@ -1,48 +1,54 @@
+-- Statusline: one global line across all splits, "bubble" separators.
 local function setup()
-  require('lualine').setup {
+  require("lualine").setup {
     options = {
       icons_enabled = true,
-      theme = 'auto',
-      component_separators = { left = '', right = ''},
-      section_separators = { left = '', right = ''},
-      disabled_filetypes = {
-        statusline = {},
-        winbar = {},
-      },
-      ignore_focus = {},
-      always_divide_middle = true,
-      globalstatus = false,
-      refresh = {
-        statusline = 1000,
-        tabline = 1000,
-        winbar = 1000,
-      }
+      theme = "auto",
+      globalstatus = true,
+      component_separators = { left = "\u{e0b5}", right = "\u{e0b7}" },
+      section_separators = { left = "\u{e0b4}", right = "\u{e0b6}" },
+      disabled_filetypes = { statusline = { "snacks_dashboard" } },
     },
     sections = {
-      lualine_a = {'mode'},
-      lualine_b = {'branch', 'diff', 'diagnostics'},
-      lualine_c = {'filename'},
-      lualine_x = {'encoding', 'fileformat', 'filetype'},
-      lualine_y = {'progress'},
-      lualine_z = {'location'}
+      lualine_a = { { "mode", separator = { left = "\u{e0b6}" }, right_padding = 2 } },
+      lualine_b = { "branch", "diff" },
+      lualine_c = {
+        "diagnostics",
+        { "filename", path = 1 }, -- path relative to cwd
+      },
+      lualine_x = {
+        -- "recording @q" while recording a macro (the cmdline that used to
+        -- show it is now a noice popup).
+        {
+          function() return require("noice").api.status.mode.get() end,
+          cond = function()
+            return package.loaded["noice"] and require("noice").api.status.mode.has()
+          end,
+        },
+        -- Claude Code connection indicator.
+        {
+          function() return "\u{f0e7} Claude" end,
+          cond = function()
+            local ok, cc = pcall(require, "claudecode")
+            return ok and cc.is_claude_connected and cc.is_claude_connected()
+          end,
+        },
+        "lsp_status",
+        "filetype",
+      },
+      lualine_y = { "progress" },
+      lualine_z = { { "location", separator = { right = "\u{e0b4}" }, left_padding = 2 } },
     },
     inactive_sections = {
-      lualine_a = {},
-      lualine_b = {},
-      lualine_c = {'filename'},
-      lualine_x = {'location'},
-      lualine_y = {},
-      lualine_z = {}
+      lualine_c = { "filename" },
+      lualine_x = { "location" },
     },
-    tabline = {},
-    winbar = {},
-    inactive_winbar = {},
-    extensions = {}
+    extensions = { "lazy", "mason", "nvim-tree", "quickfix", "man" },
   }
 end
 
 return {
-  'nvim-lualine/lualine.nvim',
-  dependencies = { 'nvim-tree/nvim-web-devicons' },
+  "nvim-lualine/lualine.nvim",
+  dependencies = { "nvim-tree/nvim-web-devicons" },
   config = setup,
 }

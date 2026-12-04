@@ -2,9 +2,15 @@ return {
   "folke/which-key.nvim",
   event = "VeryLazy",
   opts = {
-    -- your configuration comes here
-    -- or leave it empty to use the default settings
-    -- refer to the configuration section below
+    preset = "modern",
+    -- Group labels shown in the popup when you press <leader>.
+    spec = {
+      { "<leader>a", group = "claude" },
+      { "<leader>c", group = "claude" },
+      { "<leader>f", group = "find" },
+      { "<leader>g", group = "git" },
+      { "<leader>l", group = "lsp" },
+    },
   },
   keys = {
     {
