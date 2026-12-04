@@ -33,11 +33,9 @@ keymap("n", "<S-Down>", ":resize -5<CR>", opts)
 keymap("n", "<S-Left>", ":vertical resize -5<CR>", opts)
 keymap("n", "<S-Right>", ":vertical resize +5<CR>", opts)
 
--- Telescope --
-keymap('n', '<leader>ff', "<cmd>Telescope find_files<CR>", {})
-keymap('n', '<leader>fg', "<cmd>Telescope live_grep_args<CR>", {})
-keymap('n', '<leader>fb', "<cmd>Telescope buffers<CR>", {})
-keymap('n', '<leader>fh', "<cmd>Telescope help_tags<CR>", {})
+-- Find (<leader>f*), git (<leader>g*), the floating terminal (<C-\>) and
+-- Claude (<leader>a*, <leader>cc) are defined with their plugins in
+-- lua/plugins/{snacks,claudecode}.lua.
 
 -- Terminal --
 -- Better terminal navigation
@@ -114,11 +112,5 @@ keymap('n', '<A-c>', '<Cmd>BufferClose<CR>', opts)
 vim.keymap.set('n', 'zR', function() require('ufo').openAllFolds() end, opts)
 vim.keymap.set('n', 'zM', function() require('ufo').closeAllFolds() end, opts)
 
--- Toggleterm --
-keymap('n', '<C-\\>', '<Cmd>:ToggleTerm size=40 direction=float<CR>', opts)
-
 -- Outline
 vim.keymap.set("n", "<leader>o", "<cmd>Outline<CR>", { desc = "Toggle Outline" })
-
--- Claude Code
-vim.keymap.set('n', '<leader>cc', '<cmd>ClaudeCode<CR>', { desc = 'Toggle Claude Code' })

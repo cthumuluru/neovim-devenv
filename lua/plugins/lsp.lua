@@ -57,7 +57,8 @@ local overrides = {
 local function setup_diagnostics()
   local sev = vim.diagnostic.severity
   vim.diagnostic.config {
-    virtual_text = false,
+    -- Show the message at the end of the offending line.
+    virtual_text = { spacing = 4, prefix = "\u{25cf}", source = "if_many" },
     signs = {
       text = {
         [sev.ERROR] = "\u{f057}",
@@ -66,7 +67,9 @@ local function setup_diagnostics()
         [sev.INFO] = "\u{f05a}",
       },
     },
-    update_in_insert = true,
+    -- With inline messages, updating while typing is noisy; refresh on
+    -- leaving insert mode instead.
+    update_in_insert = false,
     underline = true,
     severity_sort = true,
     float = {
@@ -88,17 +91,22 @@ local function on_attach(args)
   end
   local border = { border = "rounded" }
 
-  map("gD", vim.lsp.buf.declaration, "Go to declaration")
-  map("gd", vim.lsp.buf.definition, "Go to definition")
+  -- Navigation goes through the snacks picker: jumps directly when there is
+  -- one result, shows a fuzzy list with preview when there are several.
+  map("gD", function() Snacks.picker.lsp_declarations() end, "Go to declaration")
+  map("gd", function() Snacks.picker.lsp_definitions() end, "Go to definition")
+  map("gy", function() Snacks.picker.lsp_type_definitions() end, "Go to type definition")
   map("K", function() vim.lsp.buf.hover(border) end, "Hover")
-  map("gI", vim.lsp.buf.implementation, "Go to implementation")
+  map("gI", function() Snacks.picker.lsp_implementations() end, "Go to implementation")
   -- nowait: Neovim 0.11 has global gr* defaults (grr, grn, ...); without it
   -- `gr` would wait for 'timeoutlen' before firing.
-  map("gr", vim.lsp.buf.references, "References", { nowait = true })
+  map("gr", function() Snacks.picker.lsp_references() end, "References", { nowait = true })
   map("gl", vim.diagnostic.open_float, "Line diagnostics")
-  map("gh", vim.lsp.buf.incoming_calls, "Incoming calls")
-  map("gH", vim.lsp.buf.outgoing_calls, "Outgoing calls")
-  map("<leader>lf", function() vim.lsp.buf.format { async = true } end, "Format")
+  map("gh", function() Snacks.picker.lsp_incoming_calls() end, "Incoming calls")
+  map("gH", function() Snacks.picker.lsp_outgoing_calls() end, "Outgoing calls")
+  map("<leader>lf", function()
+    require("conform").format { async = true, lsp_format = "fallback" }
+  end, "Format")
   map("<leader>li", "<cmd>checkhealth vim.lsp<cr>", "LSP info")
   map("<leader>lI", "<cmd>Mason<cr>", "Mason")
   map("<leader>la", vim.lsp.buf.code_action, "Code action")
@@ -117,9 +125,11 @@ local function setup()
     callback = on_attach,
   })
 
-  -- Advertise nvim-cmp's completion capabilities to every server.
+  -- Advertise blink.cmp's completion capabilities (snippets, etc.) to every
+  -- server. Set here because blink itself only loads on InsertEnter, after
+  -- servers have started.
   vim.lsp.config("*", {
-    capabilities = require("cmp_nvim_lsp").default_capabilities(),
+    capabilities = require("blink.cmp").get_lsp_capabilities(),
   })
   for name, cfg in pairs(overrides) do
     vim.lsp.config(name, cfg)
@@ -133,23 +143,12 @@ local function setup()
 end
 
 return {
-  {
-    "mason-org/mason-lspconfig.nvim",
-    event = { "BufReadPre", "BufNewFile" },
-    dependencies = {
-      "mason-org/mason.nvim",
-      "neovim/nvim-lspconfig",
-      "hrsh7th/cmp-nvim-lsp",
-    },
-    config = setup,
+  "mason-org/mason-lspconfig.nvim",
+  event = { "BufReadPre", "BufNewFile" },
+  dependencies = {
+    "mason-org/mason.nvim",
+    "neovim/nvim-lspconfig",
+    "saghen/blink.cmp",
   },
-  -- Highlights other uses of the symbol under the cursor. Attaches to LSP
-  -- clients on its own; no on_attach hook needed.
-  {
-    "RRethy/vim-illuminate",
-    event = { "BufReadPost", "BufNewFile" },
-    config = function()
-      require("illuminate").configure {}
-    end,
-  },
+  config = setup,
 }
