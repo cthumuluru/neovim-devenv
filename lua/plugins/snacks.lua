@@ -85,6 +85,9 @@ return {
     { "<leader>gl", pick("git_log_file"), desc = "Git log (file)" },
     { "<leader>gB", function() Snacks.git.blame_line() end, desc = "Git blame line" },
     -- Misc
+    -- Close buffers without closing their window or wrecking the split layout.
+    { "<leader>bd", function() Snacks.bufdelete() end, desc = "Close buffer" },
+    { "<leader>bo", function() Snacks.bufdelete.other() end, desc = "Close other buffers" },
     { "<leader>n", function() Snacks.notifier.show_history() end, desc = "Notification history" },
     { "]]", function() Snacks.words.jump(vim.v.count1) end, desc = "Next reference" },
     { "[[", function() Snacks.words.jump(-vim.v.count1) end, desc = "Prev reference" },

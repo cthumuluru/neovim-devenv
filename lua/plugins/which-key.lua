@@ -6,6 +6,7 @@ return {
     -- Group labels shown in the popup when you press <leader>.
     spec = {
       { "<leader>a", group = "claude" },
+      { "<leader>b", group = "buffer" },
       { "<leader>c", group = "claude" },
       { "<leader>f", group = "find" },
       { "<leader>g", group = "git" },
