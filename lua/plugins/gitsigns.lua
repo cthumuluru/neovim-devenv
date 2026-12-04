@@ -1,11 +1,13 @@
 local function setup()
   require('gitsigns').setup {
+    -- Highlight groups (GitSignsAdd, GitSignsAddNr, GitSignsAddLn, ...) are
+    -- derived from the sign name, so only the text is configured here.
     signs = {
-      add = { hl = "GitSignsAdd", text = " ", numhl = "GitSignsAddNr", linehl = "GitSignsAddLn" },
-      change = { hl = "GitSignsChange", text = " ", numhl = "GitSignsChangeNr", linehl = "GitSignsChangeLn" },
-      delete = { hl = "GitSignsDelete", text = " ", numhl = "GitSignsDeleteNr", linehl = "GitSignsDeleteLn" },
-      topdelete = { hl = "GitSignsDelete", text = "󱅁 ", numhl = "GitSignsDeleteNr", linehl = "GitSignsDeleteLn" },
-      changedelete = { hl = "GitSignsChange", text = "󰍷 ", numhl = "GitSignsChangeNr", linehl = "GitSignsChangeLn" },
+      add = { text = "\u{f457} " },
+      change = { text = "\u{f459} " },
+      delete = { text = "\u{f458} " },
+      topdelete = { text = "\u{f1141} " },
+      changedelete = { text = "\u{f0377} " },
     },
     signcolumn = true,  -- Toggle with `:Gitsigns toggle_signs`
     numhl      = false, -- Toggle with `:Gitsigns toggle_numhl`
@@ -36,14 +38,10 @@ local function setup()
       row = 0,
       col = 1
     },
-    yadm = {
-      enable = false
-    },
   }
 end
 
 return {
   "lewis6991/gitsigns.nvim",
-  version = "v0.7",
   config = setup,
 }
