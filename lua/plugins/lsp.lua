@@ -12,7 +12,7 @@
 --   * Keymaps are set once, in an LspAttach autocmd, for every server.
 
 -- Servers that are installed and started.
-local enabled = { "lua_ls", "gopls" }
+local enabled = { "lua_ls", "gopls", "vtsls" }
 
 -- Per-server overrides, merged over nvim-lspconfig's defaults. A server may
 -- have an entry here without being enabled.
@@ -43,6 +43,13 @@ local overrides = {
           checkThirdParty = false,
         },
       },
+    },
+  },
+  -- TypeScript and JavaScript. Use the project's own TypeScript version, so
+  -- errors match its `tsc`.
+  vtsls = {
+    settings = {
+      vtsls = { autoUseWorkspaceTsdk = true },
     },
   },
   rust_analyzer = {

@@ -9,6 +9,7 @@ can follow. `<leader>?` shows only the keymaps for the current buffer.
 
 - Neovim 0.12 or newer; the latest stable is best. With mise:
   `mise use -g neovim@latest`. On macOS `brew install neovim` also works.
+- `node` and `npm` for the TypeScript language server (`vtsls`).
 - `git`, `curl`, `tar` and a C compiler, to build treesitter parsers. The
   `tree-sitter` CLI is installed through mason on first start if missing.
 - [Claude Code](https://claude.com/claude-code) (`claude` on your PATH) for the
@@ -44,6 +45,8 @@ can follow. `<leader>?` shows only the keymaps for the current buffer.
    whole file. In the file explorer, `<leader>as` adds the file under the cursor.
 3. Proposed edits open as diffs: `<leader>aa` accepts, `<leader>ad` rejects. You
    can edit the proposal before accepting it.
+   This needs Claude's manual mode: press `Shift-Tab` in Claude until it says
+   "manual mode on". In auto mode it edits files directly, with no diff to review.
 4. Afterwards, step through what changed with `]h` / `[h`, look closer with
    `<leader>gp`, and undo a piece with `<leader>gr`.
 

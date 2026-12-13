@@ -12,6 +12,10 @@ end
 
 return {
   "folke/snacks.nvim",
+  -- Held at this release: main after it (seen in c3c86b1, 2026-12-11) calls an
+  -- undefined `wrap` in picker/source/lsp, so gh/gH silently show nothing. Before
+  -- moving to a newer version, check that gh and gH still work.
+  tag = "v2.32.0",
   -- Must load before other plugins: it replaces vim.notify and vim.ui.*.
   priority = 1000,
   lazy = false,

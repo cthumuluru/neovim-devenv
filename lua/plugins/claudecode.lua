@@ -10,6 +10,9 @@ return {
   event = "VeryLazy",
   dependencies = { "folke/snacks.nvim" },
   opts = {
+    -- Move the cursor to Claude after sending. Its window floats over the code, so
+    -- otherwise your prompt would be typed into the file behind it.
+    focus_after_send = true,
     terminal = {
       provider = "snacks",
       snacks_win_opts = {
