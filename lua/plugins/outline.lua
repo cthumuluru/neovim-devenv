@@ -1,6 +1,6 @@
 return {
   "hedyhli/outline.nvim",
-  config = function()
-    require("outline").setup{}
-  end,
+  cmd = { "Outline", "OutlineOpen" },
+  keys = { { "<leader>o", "<cmd>Outline<CR>", desc = "Symbol outline" } },
+  opts = {},
 }

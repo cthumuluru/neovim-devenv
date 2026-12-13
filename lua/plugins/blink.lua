@@ -7,10 +7,9 @@ return {
   version = "1.*",
   event = { "InsertEnter", "CmdlineEnter" },
   dependencies = {
-    { "L3MON4D3/LuaSnip", version = "v2.*" },
+    "rafamadriz/friendly-snippets", -- loaded by blink's own snippet source
   },
   opts = {
-    snippets = { preset = "luasnip" },
     keymap = {
       preset = "none",
       ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
@@ -19,9 +18,9 @@ return {
       ["<C-y>"] = { "select_and_accept" },
       ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
       ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
-      -- "fallback" hands the key to the LuaSnip insert-mode mappings in
-      -- config/keymaps.lua when the menu is closed.
-      ["<C-j>"] = { "select_next", "fallback" },
+      -- Ctrl-l / Ctrl-j also move between snippet placeholders.
+      ["<C-l>"] = { "snippet_forward", "fallback" },
+      ["<C-j>"] = { "select_next", "snippet_backward", "fallback" },
       ["<C-k>"] = { "select_prev", "fallback" },
       ["<C-b>"] = { "scroll_documentation_up", "fallback" },
       ["<C-f>"] = { "scroll_documentation_down", "fallback" },

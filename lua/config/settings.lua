@@ -1,13 +1,13 @@
 local options = {
   backup = false,                          -- creates a backup file
   clipboard = "unnamedplus",               -- allows neovim to access the system clipboard
-  cmdheight = 0,                           -- hide the cmdline row; noice shows it as a popup
+  cmdheight = 0,                           -- hide the cmdline row until it is needed
   completeopt = { "menuone", "noselect" }, -- builtin completion; blink.cmp has its own
   conceallevel = 0,                        -- so that `` is visible in markdown files
   fileencoding = "utf-8",                  -- the encoding written to a file
   hlsearch = true,                         -- highlight all matches on previous search pattern
   ignorecase = true,                       -- ignore case in search patterns
-  mouse = "a",                             -- allow the mouse to be used in neovim
+  mouse = "",                              -- leave the mouse to the terminal; "a" enables it in neovim
   pumheight = 10,                          -- pop up menu height
   showmode = false,                        -- we don't need to see things like -- INSERT -- anymore
   showtabline = 2,                         -- always show tabs
@@ -17,7 +17,7 @@ local options = {
   splitright = true,                       -- force all vertical splits to go to the right of current window
   swapfile = false,                        -- creates a swapfile
   termguicolors = true,                    -- set term gui colors (most terminals support this)
-  timeoutlen = 1000,                       -- time to wait for a mapped sequence to complete (in milliseconds)
+  timeoutlen = 300,                        -- time to wait for a mapped sequence to complete (in milliseconds)
   undofile = true,                         -- enable persistent undo
   updatetime = 300,                        -- faster completion (4000ms default)
   writebackup = false,                     -- if a file is being edited by another program (or was written to file while editing with another program), it is not allowed to be edited
@@ -46,17 +46,19 @@ vim.cmd "set whichwrap+=<,>,[,],h,l"
 vim.cmd [[set iskeyword+=-]]
 vim.cmd [[set formatoptions-=cro]]
 
--- which-key
-vim.o.timeout = true
-vim.o.timeoutlen = 300
-vim.o.mouse = ''
-
--- code folding (nvim-ufo)
-vim.o.foldcolumn = "1"
-vim.o.foldlevel = 1
+-- Folding: built in, driven by treesitter. Files open fully unfolded; use
+-- za (toggle), zM (close all) and zR (open all).
+vim.o.foldmethod = "expr"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.o.foldtext = "" -- show the fold's first line, with syntax colors
 vim.o.foldlevelstart = 99
-vim.o.foldenable = true
-vim.o.foldclose = "all"
 
--- toggleterm
-vim.o.shell="/bin/bash"
+-- Run :! commands and terminals in bash, whatever the login shell is.
+vim.o.shell = "/bin/bash"
+
+-- Neovim's own message and command-line UI: no "Press ENTER" prompts, and
+-- messages appear in a small window that fades (g< reopens the last one). It is
+-- still marked experimental, hence the pcall.
+pcall(function()
+  require("vim._core.ui2").enable({ msg = { targets = "msg" } })
+end)

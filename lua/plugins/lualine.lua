@@ -17,20 +17,17 @@ local function setup()
         { "filename", path = 1 }, -- path relative to cwd
       },
       lualine_x = {
-        -- "recording @q" while recording a macro (the cmdline that used to
-        -- show it is now a noice popup).
+        -- "recording @q" while recording a macro ('showmode' is off).
         {
-          function() return require("noice").api.status.mode.get() end,
-          cond = function()
-            return package.loaded["noice"] and require("noice").api.status.mode.has()
-          end,
+          function() return "recording @" .. vim.fn.reg_recording() end,
+          cond = function() return vim.fn.reg_recording() ~= "" end,
         },
         -- Claude Code connection indicator.
         {
           function() return "\u{f0e7} Claude" end,
           cond = function()
-            local ok, cc = pcall(require, "claudecode")
-            return ok and cc.is_claude_connected and cc.is_claude_connected()
+            local cc = package.loaded["claudecode"]
+            return cc and cc.is_claude_connected and cc.is_claude_connected()
           end,
         },
         "lsp_status",
@@ -43,12 +40,13 @@ local function setup()
       lualine_c = { "filename" },
       lualine_x = { "location" },
     },
-    extensions = { "lazy", "mason", "nvim-tree", "quickfix", "man" },
+    extensions = { "lazy", "mason", "quickfix", "man" },
   }
 end
 
 return {
   "nvim-lualine/lualine.nvim",
+  event = "VeryLazy",
   dependencies = { "nvim-tree/nvim-web-devicons" },
   config = setup,
 }

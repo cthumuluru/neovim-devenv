@@ -7,15 +7,47 @@ can follow. `<leader>?` shows only the keymaps for the current buffer.
 
 ## Setup
 
-- Neovim 0.11 or newer.
+- Neovim 0.12 or newer; the latest stable is best. With mise:
+  `mise use -g neovim@latest`. On macOS `brew install neovim` also works.
+- `git`, `curl`, `tar` and a C compiler, to build treesitter parsers. The
+  `tree-sitter` CLI is installed through mason on first start if missing.
+- [Claude Code](https://claude.com/claude-code) (`claude` on your PATH) for the
+  agent integration.
 - A Nerd Font in the terminal (e.g. JetBrainsMono Nerd Font).
-- `ripgrep` and `lazygit` (`brew install ripgrep lazygit`). `fd` is optional but
-  makes file search faster (`brew install fd`).
+- `ripgrep`, `fd` and `lazygit`: `brew install ripgrep fd lazygit`, or
+  `mise use -g fd lazygit` on Linux. Without `fd`, the project picker and search
+  in the file explorer do not work.
 - Plugins install themselves on first start (lazy.nvim). Run `:Lazy sync` after
   pulling changes, and `:TSUpdate` to refresh treesitter parsers.
 - On macOS the terminal must send Option as Alt, or none of the `Alt-` keymaps
   work. In Ghostty add `macos-option-as-alt = left`. In iTerm2 set
   Settings › Profiles › Keys › Left Option key to **Esc+**.
+
+## Layout
+
+| Path | What is in it |
+|---|---|
+| `lua/config/` | Options, general keymaps, autocommands, lazy.nvim bootstrap |
+| `lua/plugins/` | One file per plugin, including that plugin's keymaps |
+| `lazy-lock.json` | Exact plugin versions; `:Lazy restore` returns to them |
+
+- **Add a language server:** add its name to `enabled` in `lua/plugins/lsp.lua`.
+- **Add syntax highlighting for a language:** add it to `parsers` in
+  `lua/plugins/treesitter.lua`.
+- **Change the theme:** `lua/plugins/colorscheme.lua`.
+
+## Working with Claude Code
+
+1. `<leader>cc` opens Claude in a floating window; the same key hides it. It
+   can see your current file and selection.
+2. Select code and press `<leader>as` to send it, or `<leader>ab` to add the
+   whole file. In the file explorer, `<leader>as` adds the file under the cursor.
+3. Proposed edits open as diffs: `<leader>aa` accepts, `<leader>ad` rejects. You
+   can edit the proposal before accepting it.
+4. Afterwards, step through what changed with `]h` / `[h`, look closer with
+   `<leader>gp`, and undo a piece with `<leader>gr`.
+
+A `claude` already running in another terminal can connect with `/ide`.
 
 ## Buffers, windows and tabs
 
@@ -126,11 +158,15 @@ repeatedly, stop and ask what motion gets you there. Count prefixes (`5j`), `f`,
 | `<leader>lj` / `lk` | Next / previous diagnostic |
 | `<leader>bd` / `bo` | Close buffer / close other buffers |
 | `<leader>gg` / `gs` / `gl` / `gB` | Lazygit / git status / file history / blame line |
+| `]h` / `[h` | Next / previous git hunk |
+| `<leader>gp` / `gr` / `ga` / `gd` | Hunk: preview / reset / stage; diff file |
 | `<leader>cc` | Toggle Claude Code |
+| `<leader>ar` / `aC` / `am` | Resume a session / continue the last one / pick model |
 | `<leader>as` (visual) / `ab` | Send selection / current buffer to Claude |
 | `<leader>aa` / `ad` | Accept / reject Claude's proposed diff |
 | `<leader>;` | Pick from the breadcrumbs |
-| `<leader>e` / `<leader>o` | File tree / symbol outline |
+| `<leader>e` / `<leader>o` | File explorer / symbol outline |
+| `za` / `zM` / `zR` | Toggle fold / close all / open all |
 | `<leader>n` | Notification history |
 | `Ctrl-\` | Floating terminal |
 

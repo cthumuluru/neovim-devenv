@@ -1,6 +1,6 @@
 -- snacks.nvim: one plugin providing the picker, dashboard, floating terminal,
 -- notifications, indent guides, input/select prompts, word highlighting and
--- lazygit integration. It replaces telescope, dashboard-nvim, toggleterm,
+-- lazygit integration, and the file explorer. It replaces nvim-tree, telescope, dashboard-nvim, toggleterm,
 -- project.nvim's picker and vim-illuminate.
 --
 -- Grep tip: everything after " -- " in the grep prompt is passed to ripgrep,
@@ -43,6 +43,7 @@ return {
         { section = "startup" },
       },
     },
+    explorer = { replace_netrw = true },
     indent = { enabled = true },
     input = { enabled = true },
     notifier = { enabled = true, timeout = 3000 },
@@ -58,12 +59,12 @@ return {
     words = { enabled = true },
     lazygit = { enabled = true },
     styles = {
-      -- The global foldcolumn (for nvim-ufo) would draw fold markers down
-      -- the dashboard's left edge.
-      dashboard = { wo = { foldcolumn = "0" } },
+      -- Ctrl-\ also hides a snacks terminal from inside it.
+      terminal = { keys = { hide_terminal = { "<C-\\>", "hide", mode = "t", desc = "Hide terminal" } } },
     },
   },
   keys = {
+    { "<leader>e", function() Snacks.explorer() end, desc = "File explorer" },
     -- Find
     { "<leader>ff", pick("files"), desc = "Find files" },
     { "<leader>fg", pick("grep"), desc = "Grep" },

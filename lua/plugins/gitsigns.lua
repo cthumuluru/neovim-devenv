@@ -43,5 +43,15 @@ end
 
 return {
   "lewis6991/gitsigns.nvim",
+  event = { "BufReadPre", "BufNewFile" },
+  -- Step through, inspect and undo changes: handy for reviewing agent edits.
+  keys = {
+    { "]h", function() require("gitsigns").nav_hunk("next") end, desc = "Next git hunk" },
+    { "[h", function() require("gitsigns").nav_hunk("prev") end, desc = "Previous git hunk" },
+    { "<leader>gp", function() require("gitsigns").preview_hunk() end, desc = "Preview hunk" },
+    { "<leader>gr", function() require("gitsigns").reset_hunk() end, desc = "Reset hunk" },
+    { "<leader>ga", function() require("gitsigns").stage_hunk() end, desc = "Stage/unstage hunk" },
+    { "<leader>gd", function() require("gitsigns").diffthis() end, desc = "Diff this file" },
+  },
   config = setup,
 }
