@@ -67,6 +67,25 @@ return {
       terminal = { keys = { hide_terminal = { "<C-\\>", "hide", mode = "t", desc = "Hide terminal" } } },
     },
   },
+  config = function(_, opts)
+    require("snacks").setup(opts)
+
+    -- Snacks closes each terminal's window in an ExitPre autocmd. When :qa is
+    -- run from that window (including the :ClaudeCode float), Neovim sees
+    -- that ExitPre closed the current window and silently aborts the quit,
+    -- so the first :qa only hides the terminal. Drop that handler; Neovim
+    -- kills terminal jobs on exit anyway. term.events is filtered too because
+    -- snacks re-registers stored events each time the window is re-shown.
+    local open = Snacks.terminal.open
+    Snacks.terminal.open = function(...)
+      local term = open(...)
+      term.events = vim.tbl_filter(function(e) return e.event ~= "ExitPre" end, term.events or {})
+      if term.augroup then
+        pcall(vim.api.nvim_clear_autocmds, { event = "ExitPre", group = term.augroup })
+      end
+      return term
+    end
+  end,
   keys = {
     { "<leader>e", function() Snacks.explorer() end, desc = "File explorer" },
     -- Find
